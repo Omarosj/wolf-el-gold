@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolf El Gold</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wolf El Gold">
+<meta property="og:description" content="كورس ICT و SMC بالعربي: تعلّم تتداول الذهب بخطة واضحة.">
+<meta property="og:image" content="https://omarosj.github.io/wolf-el-gold/thumb.png">
+<meta property="og:url" content="https://omarosj.github.io/wolf-el-gold/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="صفحة هبوط عربية لكورس تداول ICT وSMC على الذهب والفوركس: المنهج والمدرب والاشتراك والأسئلة الشائعة مع رابط قناة تليجرام. تصميم داكن بطابع الشارتات والشموع اليابانية. تشبه صفحات بيع الكورسات الأونلاين.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: dark chart-paper page, hero with candlestick chart, alternating dense sections, gold CTA */
+:root{
+  --bg:#0b1220;
+  --panel:#111b2e;
+  --line:#22304b;
+  --text:#e8edf6;
+  --muted:#97a5bf;
+  --gold:#f2b53d;
+  --up:#2fbf8a;
+  --down:#e5575f;
+  --display:'Cairo','Tahoma',sans-serif;
+  --body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.8;font-size:17px;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;background-position:center top;background-attachment:scroll}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at top,transparent 0%,var(--bg) 75%);opacity:.92;pointer-events:none;z-index:-1}
+h1,h2,h3{font-family:var(--display);line-height:1.35;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.tag{display:inline-block;font-size:14px;color:var(--gold);border:1px solid var(--gold);padding:2px 14px;border-radius:99px;margin-bottom:14px}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1a1405;font-family:var(--display);font-weight:800;font-size:18px;padding:14px 32px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-family:var(--display);font-weight:900;font-size:22px}
+.logo b{color:var(--gold)}
+nav a.btn{font-size:15px;padding:8px 20px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 64px}
+.hero h1{font-size:clamp(34px,5.6vw,58px);font-weight:900}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--muted);margin:18px 0 28px;max-width:46ch;font-size:19px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.photo{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);max-width:420px;justify-self:center}.photo img{display:block;width:100%;height:auto}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.chart-head{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);direction:ltr;padding:2px 6px 10px}
+.chart-head b{color:var(--up)}
+.chart svg{width:100%;height:auto;display:block}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stats div{background:var(--panel);padding:22px 12px;text-align:center}
+.stats strong{display:block;font-family:var(--display);font-size:34px;color:var(--gold);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:15px}
+
+/* modules */
+.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:32px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:3px solid var(--gold)}
+.mod small{color:var(--gold);font-family:var(--display);font-weight:800}
+.mod h3{font-size:20px;margin:4px 0 10px}
+.mod ul{padding-inline-start:20px;color:var(--muted);font-size:15.5px}
+
+/* benefits */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.checks{list-style:none;padding:0;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:5px;border-radius:50%;background:var(--up) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.checks.no li::before{background-color:var(--down);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+.box h3{margin-bottom:14px;font-size:20px}
+
+/* instructor */
+.coach{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center}
+.avatar{aspect-ratio:1;border-radius:50%;background:var(--panel);border:2px dashed var(--gold);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;padding:16px}
+
+/* pricing */
+.price{max-width:520px;margin:32px auto 0;background:var(--panel);border:2px solid var(--gold);border-radius:18px;padding:34px;text-align:center}
+.price .old{color:var(--muted);text-decoration:line-through;font-size:20px}
+.price .now{font-family:var(--display);font-size:56px;font-weight:900;color:var(--gold);line-height:1.2}
+.price .now small{font-size:22px}
+.pay{margin:0 0 22px;text-align:center;color:var(--muted);font-size:15px}.pay div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.pay span{border:1px solid var(--line);border-radius:8px;padding:4px 14px;color:var(--text);font-weight:500}
+.price ul{list-style:none;padding:0;margin:20px 0 26px;text-align:start;display:grid;gap:8px}
+.price li::before{content:"✓";color:var(--up);font-weight:700;margin-inline-end:10px}
+
+/* faq */
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-size:18px}
+details p{color:var(--muted);margin-top:10px}
+
+.risk{border:1px solid var(--down);border-radius:12px;padding:18px 22px;color:var(--muted);font-size:15px;background:rgba(229,87,95,.07)}
+.risk b{color:var(--down)}
+footer{padding:36px 0 56px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:48px}
+
+@media (max-width:760px){
+  .hero,.split,.coach{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .coach .avatar{width:150px}
+  section{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">Wolf El <b>Gold</b></div>
+    <a class="btn" href="https://t.me/wolf_el_gold" target="_blank" rel="noopener">قناة تليجرام</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="tag">كورس ICT و SMC بالعربي</span>
+      <h1>اتعلّم تتداول <em>الذهب</em> زي المؤسسات</h1>
+      <p>كورس عملي في مفاهيم ICT وSMC: السيولة، الـOrder Blocks، الـFVG، وهيكل السوق. تتعلم تقرا حركة السعر وتبني خطة دخول وخروج واضحة.</p>
+      <div class="cta">
+        <a class="btn" href="#join">احجز مكانك</a>
+        <a class="btn ghost" href="#curriculum">شوف المنهج</a>
+      </div>
+    </div>
+    <figure class="photo"><img src="hero.jpg" alt="شاشة التداول وصفقات الذهب على الموبايل واللابتوب" width="1000" height="1333"></figure>
+    </div>
+  </header>
+
+  <div class="stats" aria-label="أرقام عن الكورس">
+    <div><strong>١٠</strong><span>فيديوهات</span></div>
+    <div><strong>٨</strong><span>محاور أساسية</span></div>
+    <div><strong>٣</strong><span>شهور متابعة</span></div>
+    <div><strong>١٠٠٪</strong><span>تطبيق عملي</span></div>
+  </div>
+
+  <section id="curriculum">
+    <span class="tag">المنهج</span>
+    <h2>هتتعلم إيه في الكورس؟</h2>
+    <p class="lead">من هيكل السوق لحد نموذج دخول كامل، وبتتدرب عليه على حساب تجريبي قبل ما تدخل بفلوسك.</p>
+    <div class="modules">
+      <article class="mod"><small>المحور 1</small><h3>هيكل السوق</h3><ul><li dir="ltr" style="text-align:right;list-style:none;margin-inline-start:-20px;color:var(--gold)">Market Structure</li><li>BOS وCHoCH، الاتجاه الصاعد والهابط، النطاقات</li></ul></article>
+      <article class="mod"><small>المحور 2</small><h3>السيولة</h3><ul><li dir="ltr" style="text-align:right;list-style:none;margin-inline-start:-20px;color:var(--gold)">Liquidity</li><li>BSL وSSL، Equal Highs/Lows، Liquidity Sweep</li></ul></article>
+      <article class="mod"><small>المحور 3</small><h3>الـ Order Block</h3><ul><li dir="ltr" style="text-align:right;list-style:none;margin-inline-start:-20px;color:var(--gold)">Order Blocks</li><li>تحديد الأوردر بلوك الصحيح، Breaker وMitigation Block</li></ul></article>
+      <article class="mod"><small>المحور 4</small><h3>الفجوات السعرية</h3><ul><li dir="ltr" style="text-align:right;list-style:none;margin-inline-start:-20px;color:var(--gold)">FVG & Imbalance</li><li>Fair Value Gap، Inversion FVG، Premium وDiscount</li></ul></article>
+      <article class="mod"><small>المحور 5</small><h3>أوقات التداول</h3><ul><li dir="ltr" style="text-align:right;list-style:none;margin-inline-start:-20px;color:var(--gold)">Killzones & Sessions</li><li>آسيا ولندن ونيويورك، Silver Bullet، Power of 3</li></ul></article>
+      <article class="mod"><small>المحور 6</small><h3>نماذج الدخول</h3><ul><li dir="ltr" style="text-align:right;list-style:none;margin-inline-start:-20px;color:var(--gold)">Entry Models</li><li>نموذج دخول كامل، التأكيد على فريمات أقل، فريمات التحليل</li></ul></article>
+      <article class="mod"><small>المحور 7</small><h3>إدارة المخاطر</h3><ul><li dir="ltr" style="text-align:right;list-style:none;margin-inline-start:-20px;color:var(--gold)">Risk Management</li><li>حجم العقد، وقف الخسارة، RR، تحديد الأهداف</li></ul></article>
+      <article class="mod"><small>المحور 8</small><h3>التطبيق الحي</h3><ul><li dir="ltr" style="text-align:right;list-style:none;margin-inline-start:-20px;color:var(--gold)">Live Practice</li><li>تحليل مباشر، يومية صفقات، مراجعة صفقاتك</li></ul></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div>
+        <span class="tag">المميزات</span>
+        <h2>إيه اللي هتاخده معاك؟</h2>
+        <ul class="checks">
+          <li>فيديوهات مسجلة تشوفها في أي وقت ومدى الحياة</li>
+          <li>جلسات مباشرة أسبوعية للأسئلة والتحليل</li>
+          <li>جروپ خاص للمتابعة والنقاش مع المدرب والطلاب</li>
+          <li>ملفات وشيتات ومؤشرات جاهزة للتحميل</li>
+          <li>شهادة إتمام الكورس</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>الكورس ده مش…</h3>
+        <ul class="checks no">
+          <li>توصيات بيع وشراء تنفّذها وانت مغمض</li>
+          <li>وعود بأرباح مضمونة أو ثراء سريع</li>
+          <li>كلام نظري من غير تطبيق على الشارت</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coach">
+      <div class="avatar">ضع صورتك هنا</div>
+      <div>
+        <span class="tag">المدرب</span>
+        <h2>Wolf El Gold</h2>
+        <p class="lead">متداول ومدرب ICT وSMC، بيشارك تحليلاته على الذهب والفوركس يوميًا على قناة تليجرام. (اكتب هنا سنين خبرتك وعدد طلابك.)</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" style="text-align:center">
+    <span class="tag">الاشتراك</span>
+    <h2>ابدأ رحلتك النهارده</h2>
+    <p class="lead" style="margin-inline:auto">بعد الدفع ابعتلنا على تليجرام وهنفعّلك الكورس.</p>
+    <div class="price">
+      <div class="old">450 $</div>
+      <div class="now">119 <small>دولار فقط</small></div>
+      <ul>
+        <li>١٠ فيديوهات تغطي كل محاور الكورس</li>
+        <li>جلسات مباشرة ومتابعة ٣ شهور</li>
+        <li>جروپ خاص ومراجعة صفقاتك</li>
+        <li>ملفات ومؤشرات ومصادر</li>
+      </ul>
+      <div class="pay"><b>طرق الدفع</b><div><span>USDT</span><span>Binance ID</span><span>انستا باي</span><span>فودافون كاش</span></div></div>
+      <a class="btn" style="width:100%" href="https://t.me/WOLF_EL_GOLD1" target="_blank" rel="noopener">اشترك الآن</a>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">أسئلة شائعة</span>
+    <h2>عندك سؤال؟</h2>
+    <div style="margin-top:24px">
+      <details><summary>أنا مبتدئ تمامًا، ينفع أبدأ؟</summary><p>أكيد. بنبدأ من أساسيات الشارت وبعدها ندخل في مفاهيم ICT وSMC خطوة خطوة.</p></details>
+      <details><summary>الكورس على الذهب بس؟</summary><p>التركيز على الذهب XAU/USD، والمفاهيم نفسها بتتطبق على الفوركس والمؤشرات.</p></details>
+      <details><summary>محتاج رأس مال كبير؟</summary><p>لأ. هتتدرب على حساب تجريبي الأول، وبعدين تبدأ بمبلغ صغير يناسبك.</p></details>
+      <details><summary>مدة الكورس كام؟</summary><p>الكورس ١٠ فيديوهات، والمتابعة بتستمر ٣ شهور.</p></details>
+      <details><summary>هل في ضمان أرباح؟</summary><p>لأ. التداول فيه مخاطرة، والكورس بيعلّمك تدير المخاطرة وتبني قراراتك على خطة، مش بيضمن نتيجة.</p></details>
+      <details><summary>أقدر أشوف المحتوى في أي وقت؟</summary><p>أيوه، الفيديوهات متاحة ليك طول الوقت من أي جهاز.</p></details>
+    </div>
+  </section>
+
+  <div class="risk"><b>تنبيه المخاطر:</b> التداول في الأسواق المالية ينطوي على مخاطرة عالية وقد تخسر جزءًا من رأس مالك أو كله. المحتوى تعليمي فقط وليس نصيحة استثمارية، والأداء السابق لا يضمن النتائج المستقبلية.</div>
+
+  <footer>© Wolf El Gold · <a href="https://t.me/wolf_el_gold" target="_blank" rel="noopener">t.me/wolf_el_gold</a></footer>
+</div>
+
+
+</body>
+</html>
