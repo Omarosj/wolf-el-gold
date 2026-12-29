@@ -100,7 +100,7 @@ $('add').onsubmit=e=>{e.preventDefault();const usd=parseFloat($('price').value);
 
 /* visitor numbers come from GoatCounter's public counter for the VIP page */
 async function visits(){
-  const code=read('wolfCode','');$('code').value=code;$('visD').textContent=$('visM').textContent='—';
+  const code=read('wolfCode','wolfelgold22');$('code').value=code;$('visD').textContent=$('visM').textContent='—';
   if(!code){$('visNote').textContent='عداد الزوار لسه مش متوصل.';return}
   const get=async(start,end)=>{const r=await fetch(`https://${code}.goatcounter.com/counter/${encodeURIComponent('/wolf-el-gold/vip.html')}.json?start=${start}&end=${end}`);
     if(r.status===404)return '0';if(!r.ok)throw 0;return (await r.json()).count};
