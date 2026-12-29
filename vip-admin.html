@@ -102,7 +102,9 @@ $('add').onsubmit=e=>{e.preventDefault();const usd=parseFloat($('price').value);
 async function visits(){
   const code=read('wolfCode','wolfelgold22');$('code').value=code;$('visD').textContent=$('visM').textContent='—';
   if(!code){$('visNote').textContent='عداد الزوار لسه مش متوصل.';return}
-  const get=async(start,end)=>{const r=await fetch(`https://${code}.goatcounter.com/counter/${encodeURIComponent('/wolf-el-gold/vip.html')}.json?start=${start}&end=${end}`);
+  /* the counter's end date is not included, so ask up to the following day */
+  const next=d=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+1);return t.toISOString().slice(0,10)};
+  const get=async(start,last)=>{const end=next(last);const r=await fetch(`https://${code}.goatcounter.com/counter/${encodeURIComponent('/wolf-el-gold/vip.html')}.json?start=${start}&end=${end}`);
     if(r.status===404)return '0';if(!r.ok)throw 0;return (await r.json()).count};
   const m=$('month').value,[y,mo]=m.split('-').map(Number),last=m+'-'+new Date(y,mo,0).getDate();
   try{$('visD').textContent=await get(day(),day());$('visM').textContent=await get(m+'-01',last);
