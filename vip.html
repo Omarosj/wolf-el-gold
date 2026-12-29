@@ -305,9 +305,9 @@ const apply=()=>{applied=true;cards.forEach((c,i)=>{const [name,price,per,old]=O
 const tick=()=>{const now=Date.now(),live=test==='live'||now>=START;
   if(END&&now>=END){if(applied)location.reload();box.hidden=true;return}
   if(live&&!applied)apply();
-  box.hidden=!live;
-  const target=live?END:null;
-  box.querySelector('.when').textContent=END?'العرض شغال دلوقتي، وينتهي خلال':'العرض شغال دلوقتي، اختار باقتك';
+  box.hidden=false;
+  const target=live?END:START;
+  box.querySelector('.when').textContent=live?'العرض شغال دلوقتي، وينتهي خلال':'العرض ينزل خلال';
   box.querySelector('.t').style.display=target?'':'none';
   if(target){const s=Math.max(0,Math.ceil((target-now)/1000));
     for(const [u,v] of [['h',s/3600|0],['m',(s/60|0)%60],['s',s%60]])box.querySelector('[data-u="'+u+'"]').textContent=String(v).padStart(2,'0')}
